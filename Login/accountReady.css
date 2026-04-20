@@ -1,0 +1,26 @@
+body{
+    margin: 0;
+    display: flex;
+    justify-content: center; 
+    align-items: center;     
+    height: 821px;
+}
+.nav-container {
+  background-image: url(./imageAccountReady/background.png);
+  background-repeat: no-repeat;
+  width: 375px;
+  height: 812px;
+  border-radius: 37px;
+  padding: 20px;
+  box-sizing: border-box;
+}
+.btn {
+  background-color: #ffdd7a;
+  border-radius: 15px;
+  margin-top: 50px;
+  border: solid 2px #ffdd7a;
+  size: 50px;
+  width:220px;
+  height: 40px;
+  margin-left: 50px;
+}

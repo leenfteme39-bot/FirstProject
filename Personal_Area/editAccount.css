@@ -1,0 +1,84 @@
+body{
+    margin: 0;
+    display: flex;
+    justify-content: center; 
+    align-items: center;     
+    height: 821px;
+}
+.nav-container {
+  background-color: aliceblue;
+  width: 375px;
+  height: 812px;
+  border-radius: 37px;
+  padding: 20px;
+  box-sizing: border-box;
+}
+.skitickImg{
+
+    top: 110px;
+    left: 68px;
+}
+.maleImg{
+    width: 100px;
+    height: 100px;
+    border-radius: 50px;
+    margin-left: 130px;
+    margin-top: 50px;
+}
+
+.Login {
+  display: flex;  
+  flex-direction: column;
+  text-align: right;
+  margin-top: 40px;
+}
+.grade-section {
+  margin-top: 30px;
+  direction: rtl;
+}
+
+.grade-title {
+  text-align: right;
+  margin-bottom: 10px;
+  font-size: 16px;
+  color: darkgrey;
+}
+.grade-container{
+    display: flex;
+    text-align: right;
+    border-radius: 10px;
+}
+
+.grade{
+  width: 60px;
+  height: 45px;
+  border: 1px solid #90F6B1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+}
+.grade.selected {
+  background-color: #31f091;
+  border-color: #31f091;
+}
+.btn {
+  background-color: #31f091;
+  border-radius: 15px;
+  margin-top: 90px;
+  margin-left: 60px;
+  border: solid 2px white;
+  size: 50px;
+  width:220px;
+  height: 40px;
+}
+.nameText{
+    margin-top: 10px;
+    margin-bottom: 10px;
+    height: 20px;
+}
+.familyText{
+    margin-top: 10px;
+    margin-bottom: 10px;
+    height: 20px;
+}

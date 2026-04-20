@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="he">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>השלמת פרופיל</title>
+    <link rel="stylesheet" href="./complete.css" />
+  </head>
+  <body>
+    <div class="nav-container">
+      <img class="skitickImg"src="./imagesCompleteProfile/Frame 45189 (1).png"alt=""/>
+      <div class="profile-pic-container">
+        <img id="profilePreview" src="./imagesCompleteProfile/Group 45212.png" alt=""class="profile-img"style="margin-left: 120px"/>
+        <input type="file" id="profileImage" accept="image/*" style="display: none" />
+      </div>
+      <div class="Login" style="color: darkgrey">
+        שם פרטי
+        <input class="nameInput" type="text" placeholder="הכנס שם פרטי" />
+        שם משפחה
+        <input class="familyInput" type="text" placeholder="הכנס שם משפחה" />
+      </div>
+      <div class="grade-section">
+        <div class="grade-title">הכיתה שלך</div>
+        <div class="grade-container">
+          <div class="grade" style="cursor: pointer">א</div>
+          <div class="grade" style="cursor: pointer">ב</div>
+          <div class="grade" style="cursor: pointer">ג</div>
+          <div class="grade" style="cursor: pointer">ד</div>
+          <div class="grade" style="cursor: pointer">ה</div>
+          <div class="grade" style="cursor: pointer">ו</div>
+        </div>
+      </div>
+      <button class="btn" style="cursor: pointer" onclick="completeProfile()">
+        סיום
+      </button>
+    </div>
+
+    <script type="module">
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js";
+      import { getFirestore, doc, setDoc } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore.js";
+      import { getStorage, ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-storage.js";
+
+      const firebaseConfig = {
+        apiKey: "AIzaSyAFi4J5D3AclYfaTCtkU-KEvh8uPyfxQE8",
+        authDomain: "final-project-client-426c7.firebaseapp.com",
+        projectId: "final-project-client-426c7",
+        storageBucket: "final-project-client-426c7.firebasestorage.app",
+        messagingSenderId: "832654083111",
+        appId: "1:832654083111:web:0d808674a22b1e79bc3a02",
+      };
+
+      const app = initializeApp(firebaseConfig);
+      const db = getFirestore(app);
+      const storage = getStorage(app);
+
+      const profilePreview = document.getElementById("profilePreview");
+      const profileInput = document.getElementById("profileImage");
+
+      let selectedGrade = "";
+      profilePreview.addEventListener("click", () => profileInput.click());
+      profileInput.addEventListener("change", () => {
+        const file = profileInput.files[0];
+        if (file) {
+          const reader = new FileReader();
+          reader.onload = (e) => (profilePreview.src = e.target.result);
+          reader.readAsDataURL(file);
+        }
+      });
+
+      document.querySelectorAll(".grade").forEach((g) => {
+        g.addEventListener("click", () => {
+          document.querySelectorAll(".grade").forEach((x) => x.classList.remove("selected"));
+          g.classList.add("selected");
+          selectedGrade = g.textContent;
+        });
+      });
+
+      async function completeProfile() {
+        const firstName = document.querySelector(".nameInput").value.trim();
+        const lastName = document.querySelector(".familyInput").value.trim();
+
+        const uid = localStorage.getItem("uid");
+        const email = localStorage.getItem("email");
+
+        if (!firstName || !lastName || !selectedGrade) {
+          alert("נא למלא שם פרטי, שם משפחה ולבחור כיתה");
+          return;
+        }
+
+        let imageUrl = "";
+        if (profileInput.files[0]) {
+          const imageRef = ref(storage, `profileImages/${uid}`);
+          await uploadBytes(imageRef, profileInput.files[0]);
+          imageUrl = await getDownloadURL(imageRef);
+        }
+
+        await setDoc(doc(db, "users", uid), {
+          firstName: firstName,
+          lastName: lastName,
+          grade: selectedGrade,
+          email: email || "",
+          profileImage: imageUrl,
+          createdAt: Date.now(),
+        });
+        alert("הפרופיל הושלם בהצלחה");
+        window.location.href = "AccountReady.html";
+      }
+      window.completeProfile = completeProfile;
+    </script>
+  </body>
+</html>

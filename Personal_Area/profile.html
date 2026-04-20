@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="./profile.css" />
+  </head>
+  <body>
+    <div class="nav-container">
+      <div class="top-container">
+        <img src="./imagesAbout/Слой_x0020_1.png" alt="" />
+        <h1 class="text">skitick</h1>
+      </div>
+      <div class="profile-pic-container">
+        <img id="profilePreview" src="./imagesEditAccount/Group 45212.png" alt=""class="profile-img"style="margin-left: 120px"/>
+      </div>
+      <div style="display: flex">
+        <input id="gradeUser" type="text"  style=" border: none; font-weight: bold; font-size: 20px;background-color:aliceblue; width: 30px;" disabled />
+        <input id="nameUser" type="text" style=" border: none; font-weight: bold; font-size: 20px;margin-left: 206px; background-color: aliceblue;width: 80px;" disabled />
+      </div>
+      <img
+        src="./imagesProfile/Frame 1000004494.png"
+        alt=""
+        style="margin-top: 18px"
+      />
+      <div
+        class="Edite-Account"
+        style="
+          display: flex;
+          align-items: center;
+          direction: rtl;
+          gap: 10px;
+          margin-top: 50px;
+        "
+        onclick="edite()"
+        ;
+      >
+        <img src="./imagesProfile/edit.png" alt="" width="40px" height="40px" />
+        <div style="display: flex; flex-direction: column; text-align: right">
+          <div style="font-size: 16px" onclick="" ;>עריכת פרטי חשבון</div>
+          <div style="font-size: 12px; color: grey" onclick="">
+            עריכת הפרטים שלי
+          </div>
+        </div>
+        <img
+          style="
+            width: 15px;
+            height: 24px;
+            margin-right: auto;
+            transform: rotate(180deg);
+          "
+          src="./imagesAbout/Icon (1).png"
+          alt=""
+        />
+      </div>
+      <div
+        class="about-skitick"
+        style="
+          display: flex;
+          align-items: center;
+          direction: rtl;
+          gap: 10px;
+          margin-top: 40px;
+        "
+        onclick="aboutF()"
+      >
+        <img src="./imagesProfile/Icon.png" alt="" width="40px" height="40px" />
+        <div style="display: flex; flex-direction: column; text-align: right">
+          <div style="font-size: 16px">אודות SKITICK</div>
+          <div style="font-size: 12px; color: grey">
+            קצת עלינו, מי אנחנו ולשם מה קמנו
+          </div>
+        </div>
+        <img
+          style="
+            width: 15px;
+            height: 24px;
+            margin-right: auto;
+            transform: rotate(180deg);
+          "
+          src="./imagesAbout/Icon (1).png"
+          alt=""
+        />
+      </div>
+      <div
+        class="terms-use"
+        style="
+          display: flex;
+          align-items: center;
+          direction: rtl;
+          gap: 10px;
+          margin-top: 40px;
+        "
+        onclick="terms()"
+      >
+        <img
+          src="./imagesProfile/scale.png"
+          alt=""
+          width="40px"
+          height="40px"
+        />
+        <div style="display: flex; flex-direction: column; text-align: right">
+          <div style="font-size: 16px" ;>תנאי שימוש ופרטיות</div>
+          <div style="font-size: 12px; color: grey">
+            תנאי השימוש ומדיניות הפרטיות שלנו
+          </div>
+        </div>
+        <img
+          style="
+            width: 15px;
+            height: 24px;
+            margin-right: auto;
+            transform: rotate(180deg);
+          "
+          src="./imagesAbout/Icon (1).png"
+          alt=""
+        />
+      </div>
+      <div
+        class="LogOut"
+        style="
+          display: flex;
+          align-items: center;
+          direction: rtl;
+          gap: 10px;
+          margin-top: 40px;
+        "
+        onclick="logoutF()"
+        ;
+      >
+        <img
+          src="./imagesProfile/logout.png"
+          alt=""
+          width="40px"
+          height="40px"
+        />
+        <div style="display: flex; flex-direction: column; text-align: right">
+          <div style="font-size: 16px">יציאה מהחשבון</div>
+          <div style="font-size: 12px; color: grey">מחובר כ:</div>
+        </div>
+        <img
+          style="
+            width: 15px;
+            height: 24px;
+            margin-right: auto;
+            transform: rotate(180deg);
+          "
+          src="./imagesAbout/Icon (1).png"
+          alt=""
+        />
+      </div>
+    </div>
+  </body>
+  <script>
+    function terms() {
+      window.location.href = "Terms.html";
+    }
+    function aboutF() {
+      window.location.href = "About.html";
+    }
+    function edite() {
+      window.location.href = "EditAccount.html";
+    }
+    function logoutF() {
+      window.location.href = "../Login/OTPphone.html";
+    }
+  </script>
+  <script type="module" >
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js";
+      import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore.js";
+      const firebaseConfig = {
+          apiKey: "AIzaSyAFi4J5D3AclYfaTCtkU-KEvh8uPyfxQE8",
+          authDomain: "final-project-client-426c7.firebaseapp.com",
+          projectId: "final-project-client-426c7",
+          storageBucket: "final-project-client-426c7.firebasestorage.app",
+          messagingSenderId: "832654083111",
+          appId: "1:832654083111:web:0d808674a22b1e79bc3a02",
+      };
+
+      const app = initializeApp(firebaseConfig);
+      const db = getFirestore(app);
+
+      async function loadProfile() {
+        const uid = localStorage.getItem("uid");
+        if (!uid) return;
+
+        const snp = await getDoc(doc(db, "users", uid));
+        if (!snp.exists()) return;
+        const data = snp.data();
+        const nameUser = document.getElementById("nameUser");
+        const gradeUser = document.getElementById("gradeUser");
+
+        if (nameUser){
+            nameUser.value = data.firstName
+        }
+        if (gradeUser){
+            gradeUser.value = data.grade ? `${data.grade}` : "";
+
+        }
+        if (profilePreview && data.profileImage){
+          profilePreview.src = data.profileImage;
+        }
+}
+    document.addEventListener("DOMContentLoaded", loadProfile);
+
+  </script>
+</html>

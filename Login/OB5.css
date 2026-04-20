@@ -1,0 +1,76 @@
+body{
+    margin: 0;
+    display: flex;
+    justify-content: center; 
+    align-items: center;     
+    height: 821px;
+}
+.nav-container {
+  background-image: url(./imagesOB5/background.png);
+  background-repeat: no-repeat;
+  width: 375px;
+  height: 812px;
+  border-radius: 37px;
+  padding: 20px;
+  box-sizing: border-box;
+}
+.img-wrapper{
+    position: relative;
+    width: 300px;
+}
+.skitickImg{
+    width: 239.71px;
+    height: 154.81px;
+    top: 110px;
+    left: 68px;
+    margin: 70px;
+}
+.shapedImg{
+    position: absolute;
+    width: 258.88px;
+    height: 208px;
+    top: 180px;
+    left: 60px;
+    padding: 0px;
+    z-index: 2;
+    
+}
+.pointImg{
+    width: Hug (30px);
+    height: Hug (12px);
+    top: 488px;
+    left: 173px;
+    gap: 6px;
+    margin-top: 126px;
+    margin-left: 170px;
+}
+.textGame{
+    width: 313px;
+    height: 48px;
+    top: 528px; 
+    left: 24px;
+    text-align: center;
+    padding: 22px;
+    padding-top: 0px;
+    padding-left: 22px;
+    margin-top: 60px;
+}
+
+.click{
+    width: 150px;
+    height: 55px;
+    top: 680px;
+    left: 156px;
+    border-color: white ;
+    border: solid 2px white;
+    border-radius: 50.83px;
+    display: flex;
+    padding-left: 10px;
+    margin: 100px;
+    margin-top: 90px;
+    flex-direction: row;
+}
+.clickImg{
+    padding: 20px;
+    padding-left: 25px;
+}

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="he">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>הרשמה / כניסה</title>
+    <link rel="stylesheet" href="./OTP.css" />
+  </head>
+  <body>
+    <div class="nav-container">
+      <img src="./imagesOTPphone/Frame 45189.png" alt="" />
+      <h2 id="title" style="margin-left: 80px;">הרשמה עם מייל וסיסמה</h2>
+      <div class="Login" style="color: darkgrey">
+        הכנס מייל
+        <input class="emailInput" type="email" placeholder="הכנס מייל" />
+        הכנס סיסמה
+        <input class="passwordInput" type="password" placeholder="הכנס סיסמה" />
+      </div>
+      <div class="botoom-container">
+        <h6 style="color: darkgray">בלחיצת כפתור אתה נרשם/נכנס, הנך מאשר/ת את</h6>
+        <a href="/Personal_Area/Terms.html" class="termsOfUse" style="color: #31f091">
+          תנאי השימוש והפרטיות
+        </a>
+      </div>
+
+      <button class="btn" onclick="submitAuth()">המשך</button>
+      <p style="color: darkgray; margin-top: 12px; text-align: center;">
+        <button type="button"onclick="toggleMode()"style="background:none;border:none;color:#31f091;cursor:pointer;text-decoration:underline;">
+        </button>
+      </p>
+    </div>
+
+    <script type="module">
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js";
+      import {
+        getAuth,
+        createUserWithEmailAndPassword,
+        signInWithEmailAndPassword,
+      } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-auth.js";
+
+      const firebaseConfig = {
+        apiKey: "AIzaSyAFi4J5D3AclYfaTCtkU-KEvh8uPyfxQE8",
+        authDomain: "final-project-client-426c7.firebaseapp.com",
+        projectId: "final-project-client-426c7",
+        storageBucket: "final-project-client-426c7.firebasestorage.app",
+        messagingSenderId: "832654083111",
+        appId: "1:832654083111:web:0d808674a22b1e79bc3a02",
+      };
+
+      const app = initializeApp(firebaseConfig);
+      const auth = getAuth(app);
+
+      let isLoginMode = false;
+
+      function toggleMode() {
+        isLoginMode = !isLoginMode;
+
+        const title = document.getElementById("title");
+        const btn = document.querySelector(".btn");
+        const toggleBtn = document.querySelector("p button");
+
+        if (isLoginMode) {
+          title.textContent = "כניסה עם מייל וסיסמה";
+          btn.textContent = "כניסה";
+          toggleBtn.textContent = "אין לי חשבון (מעבר להרשמה)";
+        } else {
+          title.textContent = "הרשמה עם מייל וסיסמה";
+          btn.textContent = "המשך";
+          toggleBtn.textContent = "יש לי חשבון כבר (מעבר לכניסה)";
+        }
+      }
+
+      function submitAuth() {
+        const email = document.querySelector(".emailInput").value.trim();
+        const password = document.querySelector(".passwordInput").value;
+
+        if (!email || !password) {
+          alert("נא למלא מייל וסיסמה");
+          return;
+        }
+
+        if (password.length < 6) {
+          alert("הסיסמה חייבת להיות לפחות 6 תווים");
+          return;
+        }
+
+        if (isLoginMode) {
+          signInWithEmailAndPassword(auth, email, password).then((userCredential) => {
+            const user = userCredential.user;
+
+            localStorage.setItem("uid", user.uid);
+            localStorage.setItem("email", email);
+
+            window.location.href = "completeProfile.html";
+          });
+        } else {
+          createUserWithEmailAndPassword(auth, email, password).then((userCredential) => {
+            const user = userCredential.user;
+
+            localStorage.setItem("uid", user.uid);
+            localStorage.setItem("email", email);
+
+            window.location.href = "completeProfile.html";
+          });
+        }
+      }
+      window.submitAuth = submitAuth;
+      window.toggleMode = toggleMode;
+    </script>
+  </body>
+</html>

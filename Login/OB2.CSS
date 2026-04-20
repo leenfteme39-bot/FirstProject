@@ -1,0 +1,76 @@
+body {
+    margin: 0;
+    display: flex;
+    justify-content: center; 
+    align-items: center;     
+    height: 821px;
+}
+.nav-container {
+  background-image: url(./imagesOB2/background.png);
+  background-repeat: no-repeat;
+  width: 375px;
+  height: 812px;
+  border-radius: 37px;
+  padding: 20px;
+  box-sizing: border-box;
+}
+.img-wrapper {
+  position: relative;
+  width: 300px;
+}
+.skitickImg {
+  width: 239.71px;
+  height: 154.81px;
+  top: 110px;
+  left: 68px;
+  margin: 70px;
+}
+.imagesGroup {
+  position: absolute;
+  width: 320px;
+  height: 208px;
+  top: 191px;
+  left: 27px;
+  padding: 0px;
+  z-index: 2;
+}
+.pointImg{
+    width: Hug (30px);
+    height: Hug (12px);
+    top: 488px;
+    left: 173px;
+    gap: 6px;
+    margin-top: 126px;
+    margin-left: 170px;
+}
+.paragraph{
+    width: 327px;
+    height: 120px;
+    top: 528px;
+    left: 24px;
+    text-align: center;
+    font-size: 22px;
+    font: Heebo;
+    size: 18px;
+    line-height: 24px;
+    letter-spacing: 0%;    
+}
+.click{
+    width: 150px;
+    height: 55px;
+    top: 680px;
+    left: 156px;
+    border-color: white ;
+    margin-left: 200px;
+    border: solid 2px white;
+    border-radius: 50.83px;
+    display: flex;
+    padding-left: 10px;
+    margin: 100px;
+    margin-top: 100px;
+    
+}
+.clickImg{
+    padding: 20px;
+    padding-left: 25px;
+}

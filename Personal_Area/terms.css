@@ -1,0 +1,21 @@
+body{
+    margin: 0;
+    display: flex;
+    justify-content: center; 
+    align-items: center;     
+    height: 821px;
+}
+.nav-container {
+  background-repeat: no-repeat;
+  width: 375px;
+  height: 812px;
+  border-radius: 37px;
+  padding: 20px;
+  box-sizing: border-box;
+  background-color: aliceblue;
+}
+.top-container{
+    margin-left: 260px;
+    margin-top: 14px;
+    
+}
